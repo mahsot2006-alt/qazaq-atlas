@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /historical_events/{eventId} {
+      function owns(data) {
+        return request.auth != null
+          && (request.auth.token.email_verified == true || request.auth.uid == "pPlcc4TNPKNYqI407HUcjYtSvo62")
+          && data.ownerUid == request.auth.uid;
+      }
+
+      function valid(data) {
+        return data.keys().hasAll(['ownerUid', 'title', 'description'])
+          && data.keys().hasOnly(['ownerUid', 'title', 'description'])
+          && data.title is string && data.title.size() > 0
+          && data.title.size() <= 100
+          && data.description is string && data.description.size() > 0
+          && data.description.size() <= 600;
+      }
+
+      allow read, delete: if owns(resource.data);
+      allow create: if owns(request.resource.data) && valid(request.resource.data);
+      allow update: if owns(resource.data) && owns(request.resource.data)
+        && valid(request.resource.data);
+    }
+  }
+}

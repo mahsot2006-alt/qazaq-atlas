@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="atlas_background">#173F38</color>
+    <color name="atlas_surface">#FAF8F2</color>
+    <string name="app_name">QAZAQ ATLAS</string>
+</resources>
